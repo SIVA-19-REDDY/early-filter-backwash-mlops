@@ -1,0 +1,58 @@
+{
+  "versions": {
+    "v1": {
+      "path": "feature_store/features_v1.csv",
+      "n_rows": 800,
+      "n_columns": 16,
+      "original_features": [
+        "inlet_turbidity",
+        "differential_pressure",
+        "flow_rate",
+        "hours_since_backwash",
+        "filter_media_age",
+        "water_temperature",
+        "chemical_dose_efficiency",
+        "heavy_rain_alert"
+      ],
+      "engineered_features": [
+        "pressure_flow_ratio",
+        "turbidity_pressure_index",
+        "backwash_age_ratio",
+        "media_age_pressure_index",
+        "turbidity_flow_load",
+        "chemical_deficit_turbidity"
+      ]
+    },
+    "v2": {
+      "path": "feature_store/features_v2.csv",
+      "n_rows": 400,
+      "n_columns": 16,
+      "original_features": [
+        "inlet_turbidity",
+        "differential_pressure",
+        "flow_rate",
+        "hours_since_backwash",
+        "filter_media_age",
+        "water_temperature",
+        "chemical_dose_efficiency",
+        "heavy_rain_alert"
+      ],
+      "engineered_features": [
+        "pressure_flow_ratio",
+        "turbidity_pressure_index",
+        "backwash_age_ratio",
+        "media_age_pressure_index",
+        "turbidity_flow_load",
+        "chemical_deficit_turbidity"
+      ]
+    }
+  },
+  "features": {
+    "pressure_flow_ratio": "differential_pressure / flow_rate (hydraulic resistance per m3/h)",
+    "turbidity_pressure_index": "inlet_turbidity * differential_pressure (solids-headloss stress)",
+    "backwash_age_ratio": "hours_since_backwash / filter_media_age (cycle wear relative to media age)",
+    "media_age_pressure_index": "filter_media_age * differential_pressure (aged media fouling load)",
+    "turbidity_flow_load": "inlet_turbidity * flow_rate (suspended solids mass flux proxy)",
+    "chemical_deficit_turbidity": "(100 - chemical_dose_efficiency) * inlet_turbidity (uncoagulated burden)"
+  }
+}

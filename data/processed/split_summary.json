@@ -1,0 +1,59 @@
+{
+  "random_state": 21,
+  "splits": {
+    "v1_train": {
+      "n_rows": 480,
+      "positive_count": 164,
+      "negative_count": 316,
+      "positive_rate": 0.3417
+    },
+    "v1_val": {
+      "n_rows": 160,
+      "positive_count": 54,
+      "negative_count": 106,
+      "positive_rate": 0.3375
+    },
+    "v1_test": {
+      "n_rows": 160,
+      "positive_count": 55,
+      "negative_count": 105,
+      "positive_rate": 0.3438
+    },
+    "v2_train": {
+      "n_rows": 240,
+      "positive_count": 149,
+      "negative_count": 91,
+      "positive_rate": 0.6208
+    },
+    "v2_val": {
+      "n_rows": 80,
+      "positive_count": 49,
+      "negative_count": 31,
+      "positive_rate": 0.6125
+    },
+    "v2_test": {
+      "n_rows": 80,
+      "positive_count": 50,
+      "negative_count": 30,
+      "positive_rate": 0.625
+    },
+    "pooled_train": {
+      "n_rows": 720,
+      "positive_count": 313,
+      "negative_count": 407,
+      "positive_rate": 0.4347
+    },
+    "pooled_val": {
+      "n_rows": 240,
+      "positive_count": 103,
+      "negative_count": 137,
+      "positive_rate": 0.4292
+    },
+    "pooled_test": {
+      "n_rows": 240,
+      "positive_count": 105,
+      "negative_count": 135,
+      "positive_rate": 0.4375
+    }
+  }
+}

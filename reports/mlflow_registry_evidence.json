@@ -1,0 +1,16 @@
+{
+  "tracking_uri": "sqlite:///C:/Users/sivap/OneDrive/Desktop/early-filter-backwash-mlops/mlruns/mlflow.db",
+  "experiment_name": "Early_Filter_Backwash_Prediction",
+  "experiment_id": "1",
+  "registered_model_name": "EarlyBackwashClassifier",
+  "best_run_id": "1e0eb3924bdf4ccaa8e0f9862ea1015c",
+  "logged_model_uri": "models:/m-bc584cd8c3674d5c869c036a082e2c73",
+  "versions": [
+    {
+      "version": 1,
+      "run_id": "1e0eb3924bdf4ccaa8e0f9862ea1015c",
+      "status": "READY",
+      "source": "models:/m-bc584cd8c3674d5c869c036a082e2c73"
+    }
+  ]
+}

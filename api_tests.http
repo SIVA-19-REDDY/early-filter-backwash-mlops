@@ -1,0 +1,50 @@
+### Health Check
+GET http://127.0.0.1:8000/health
+
+### Valid Prediction 1 - Continue Operation (Normal Conditions)
+POST http://127.0.0.1:8000/predict
+Content-Type: application/json
+
+{
+  "record_id": "REST_001",
+  "inlet_turbidity": 14.5,
+  "differential_pressure": 0.35,
+  "flow_rate": 48.0,
+  "hours_since_backwash": 8,
+  "filter_media_age": 5,
+  "water_temperature": 21.5,
+  "chemical_dose_efficiency": 92.0,
+  "heavy_rain_alert": 0
+}
+
+### Valid Prediction 2 - Early Backwash Required (Monsoon Runoff)
+POST http://127.0.0.1:8000/predict
+Content-Type: application/json
+
+{
+  "record_id": "REST_002",
+  "inlet_turbidity": 91.2,
+  "differential_pressure": 1.82,
+  "flow_rate": 138.0,
+  "hours_since_backwash": 62,
+  "filter_media_age": 31,
+  "water_temperature": 33.5,
+  "chemical_dose_efficiency": 46.0,
+  "heavy_rain_alert": 1
+}
+
+### Invalid Request - Validation Rejection (HTTP 422)
+POST http://127.0.0.1:8000/predict
+Content-Type: application/json
+
+{
+  "record_id": "REST_INVALID",
+  "inlet_turbidity": -12.0,
+  "differential_pressure": 0.85,
+  "flow_rate": 75.0,
+  "hours_since_backwash": 20,
+  "filter_media_age": 10,
+  "water_temperature": 25.0,
+  "chemical_dose_efficiency": 115.0,
+  "heavy_rain_alert": 2
+}

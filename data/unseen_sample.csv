@@ -1,0 +1,7 @@
+record_id,inlet_turbidity,differential_pressure,flow_rate,hours_since_backwash,filter_media_age,water_temperature,chemical_dose_efficiency,heavy_rain_alert
+UNSEEN_001,12.5,0.32,42.0,6,4,21.0,94.0,0
+UNSEEN_002,28.0,0.65,68.0,18,10,24.5,82.0,0
+UNSEEN_003,86.4,1.74,132.0,58,28,31.0,49.0,1
+UNSEEN_004,95.0,1.92,144.0,68,34,35.0,43.0,1
+UNSEEN_005,45.0,0.95,90.0,30,18,26.0,72.0,0
+UNSEEN_006,74.2,1.45,118.0,48,22,29.5,55.0,1

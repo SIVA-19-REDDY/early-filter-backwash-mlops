@@ -1,0 +1,110 @@
+{
+  "base_url": "http://127.0.0.1:8012",
+  "health": {
+    "status_code": 200,
+    "response": {
+      "status": "healthy",
+      "model_loaded": true,
+      "model_name": "GradientBoostingClassifier",
+      "feature_set": "combined",
+      "registered_model_name": "EarlyBackwashClassifier",
+      "registered_version": 1
+    }
+  },
+  "valid_request_1": {
+    "request": {
+      "record_id": "API_UNSEEN_001",
+      "inlet_turbidity": 14.5,
+      "differential_pressure": 0.35,
+      "flow_rate": 48.0,
+      "hours_since_backwash": 8,
+      "filter_media_age": 5,
+      "water_temperature": 21.5,
+      "chemical_dose_efficiency": 92.0,
+      "heavy_rain_alert": 0
+    },
+    "status_code": 200,
+    "response": {
+      "record_id": "API_UNSEEN_001",
+      "prediction": 0,
+      "prediction_label": "Continue Operation",
+      "probability_early_backwash": 0.0136,
+      "model_name": "GradientBoostingClassifier"
+    }
+  },
+  "valid_request_2": {
+    "request": {
+      "record_id": "API_UNSEEN_002",
+      "inlet_turbidity": 91.2,
+      "differential_pressure": 1.82,
+      "flow_rate": 138.0,
+      "hours_since_backwash": 62,
+      "filter_media_age": 31,
+      "water_temperature": 33.5,
+      "chemical_dose_efficiency": 46.0,
+      "heavy_rain_alert": 1
+    },
+    "status_code": 200,
+    "response": {
+      "record_id": "API_UNSEEN_002",
+      "prediction": 1,
+      "prediction_label": "Early Backwash Required",
+      "probability_early_backwash": 0.988,
+      "model_name": "GradientBoostingClassifier"
+    }
+  },
+  "invalid_request": {
+    "request": {
+      "record_id": "API_INVALID_003",
+      "inlet_turbidity": -12.0,
+      "differential_pressure": 0.85,
+      "flow_rate": 75.0,
+      "hours_since_backwash": 20,
+      "filter_media_age": 10,
+      "water_temperature": 25.0,
+      "chemical_dose_efficiency": 115.0,
+      "heavy_rain_alert": 2
+    },
+    "status_code": 422,
+    "response": {
+      "detail": [
+        {
+          "type": "greater_than_equal",
+          "loc": [
+            "body",
+            "inlet_turbidity"
+          ],
+          "msg": "Input should be greater than or equal to 1",
+          "input": -12.0,
+          "ctx": {
+            "ge": 1.0
+          }
+        },
+        {
+          "type": "less_than_equal",
+          "loc": [
+            "body",
+            "chemical_dose_efficiency"
+          ],
+          "msg": "Input should be less than or equal to 100",
+          "input": 115.0,
+          "ctx": {
+            "le": 100.0
+          }
+        },
+        {
+          "type": "value_error",
+          "loc": [
+            "body",
+            "heavy_rain_alert"
+          ],
+          "msg": "Value error, heavy_rain_alert must be 0 or 1.",
+          "input": 2,
+          "ctx": {
+            "error": {}
+          }
+        }
+      ]
+    }
+  }
+}

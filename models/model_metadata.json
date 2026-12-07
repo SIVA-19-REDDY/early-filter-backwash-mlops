@@ -1,0 +1,26 @@
+{
+  "best_model": {
+    "run_id": "8ce1bf4cce4c4f7bb4426754fbc7de40",
+    "dataset_version": "V1+V2",
+    "model_name": "GradientBoostingClassifier",
+    "stage": "tuned",
+    "feature_set": "combined",
+    "hyperparameters": "{\"n_estimators\": 150, \"learning_rate\": 0.05, \"max_depth\": 3, \"subsample\": 0.9, \"random_state\": 42}",
+    "train_macro_f1": 0.9276,
+    "train_accuracy": 0.9292,
+    "val_macro_f1": 0.7919,
+    "val_precision": 0.7916,
+    "val_recall": 0.7923,
+    "val_accuracy": 0.7958,
+    "val_tn": 112,
+    "val_fp": 25,
+    "val_fn": 24,
+    "val_tp": 79
+  },
+  "best_run_id": "1e0eb3924bdf4ccaa8e0f9862ea1015c",
+  "registered_model_name": "EarlyBackwashClassifier",
+  "registered_version": 1,
+  "best_model_path": "models/best_model.pkl",
+  "baseline_model_path": "models/baseline_model.pkl",
+  "total_mlflow_runs": 30
+}

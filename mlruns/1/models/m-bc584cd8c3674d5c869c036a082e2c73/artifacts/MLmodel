@@ -1,0 +1,38 @@
+artifact_path: file:C:/Users/sivap/OneDrive/Desktop/early-filter-backwash-mlops/mlruns/1/models/m-bc584cd8c3674d5c869c036a082e2c73/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.skops
+    predict_fn: predict
+    python_version: 3.14.2
+  sklearn:
+    code: null
+    pickled_model: model.skops
+    serialization_format: skops
+    sklearn_version: 1.9.1
+    skops_trusted_types:
+    - numpy.dtype
+    - sklearn.tree._tree.Tree
+    - src.feature_engineering.FeatureEngineeringTransformer
+is_signature_from_type_hint: false
+mlflow_version: 3.18.0
+model_id: m-bc584cd8c3674d5c869c036a082e2c73
+model_size_bytes: 5093700
+model_uuid: m-bc584cd8c3674d5c869c036a082e2c73
+prompts: null
+run_id: 1e0eb3924bdf4ccaa8e0f9862ea1015c
+signature:
+  inputs: '[{"type": "double", "name": "inlet_turbidity", "required": true}, {"type":
+    "double", "name": "differential_pressure", "required": true}, {"type": "double",
+    "name": "flow_rate", "required": true}, {"type": "double", "name": "hours_since_backwash",
+    "required": true}, {"type": "double", "name": "filter_media_age", "required":
+    true}, {"type": "double", "name": "water_temperature", "required": true}, {"type":
+    "double", "name": "chemical_dose_efficiency", "required": true}, {"type": "double",
+    "name": "heavy_rain_alert", "required": true}]'
+  outputs: '[{"type": "tensor", "tensor-spec": {"dtype": "int64", "shape": [-1]}}]'
+  params: null
+type_hint_from_example: false
+utc_time_created: '2026-12-07 09:07:55.709004'

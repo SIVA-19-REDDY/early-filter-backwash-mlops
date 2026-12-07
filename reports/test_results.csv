@@ -1,0 +1,7 @@
+test_set,n_samples,model_key,model_description,macro_f1,precision,recall,accuracy,precision_pos,recall_pos,tn,fp,fn,tp
+V1_Test,160,LogisticRegression_Baseline,LogisticRegression (original),0.7448,0.7438,0.7459,0.7688,0.6607,0.6727,86,19,18,37
+V1_Test,160,Frozen_Best_Model,GradientBoostingClassifier (combined),0.7506,0.7506,0.7506,0.775,0.6727,0.6727,87,18,18,37
+V2_Test,80,LogisticRegression_Baseline,LogisticRegression (original),0.6814,0.6927,0.6767,0.7125,0.7455,0.82,16,14,9,41
+V2_Test,80,Frozen_Best_Model,GradientBoostingClassifier (combined),0.6703,0.6781,0.6667,0.7,0.7407,0.8,16,14,10,40
+Pooled_Test,240,LogisticRegression_Baseline,LogisticRegression (original),0.7475,0.7467,0.7492,0.75,0.7027,0.7429,102,33,27,78
+Pooled_Test,240,Frozen_Best_Model,GradientBoostingClassifier (combined),0.747,0.7463,0.7481,0.75,0.7064,0.7333,103,32,28,77
