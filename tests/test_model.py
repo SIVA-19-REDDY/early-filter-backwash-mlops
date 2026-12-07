@@ -102,3 +102,24 @@ def test_batch_predict_script_valid_and_invalid(tmp_path: Path) -> None:
 
     with pytest.raises(DataValidationError):
         run_batch_prediction(missing_csv, tmp_path / "bad_out.csv")
+
+    # Negative inlet_turbidity, chemical_dose_efficiency > 100, and invalid heavy_rain_alert
+    invalid_values_csv = tmp_path / "invalid_values.csv"
+    pd.DataFrame(
+        [
+            {
+                "record_id": "BAD_002",
+                "inlet_turbidity": -5.0,
+                "differential_pressure": 0.5,
+                "flow_rate": 60.0,
+                "hours_since_backwash": 12,
+                "filter_media_age": 6,
+                "water_temperature": 22.0,
+                "chemical_dose_efficiency": 110.0,
+                "heavy_rain_alert": 2,
+            }
+        ]
+    ).to_csv(invalid_values_csv, index=False)
+
+    with pytest.raises(DataValidationError):
+        run_batch_prediction(invalid_values_csv, tmp_path / "bad_vals_out.csv")
